@@ -1,0 +1,25 @@
+{
+  "background_color": "#ffffff",
+  "description": "Controle compartilhado de protocolos e ofícios do seu instituto: recebimento, setores, responsáveis, prazos, anexos e relatórios.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "PrevTech - Controle de Protocolos e Ofícios",
+  "scope": ".",
+  "short_name": "PrevTech Protocolos",
+  "start_url": ".",
+  "theme_color": "#0a3560"
+}

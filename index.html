@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrevTech - Controle de Protocolos e Ofícios</title>
+<meta name="description" content="Controle compartilhado de protocolos e ofícios do seu instituto: recebimento, setores, responsáveis, prazos, anexos e relatórios.">
+<meta name="theme-color" content="#0a3560">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root{
+    --navy:#0a3560; --navy-dark:#07263f; --orange:#f5820b; --orange-dark:#d96f04;
+    --bg:#f4f7fb; --card:#ffffff; --text:#1c2b3a; --muted:#5b6b7c;
+    --border:#d7e1ec; --ok:#137547; --ok-bg:#e7f4ec; --err:#b3261e; --err-bg:#fdecea;
+    --warn:#8a5a00; --warn-bg:#fff3d6; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.45}
+  header{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;
+         padding:14px 16px;display:flex;align-items:center;gap:12px}
+  header img{width:46px;height:46px;border-radius:10px;background:#fff;padding:3px}
+  header .brand{font-size:1.35rem;font-weight:800;letter-spacing:.02em;line-height:1.1}
+  header .brand span{color:var(--orange)}
+  header .subtitle{font-size:.92rem;opacity:.88}
+  header .spacer{flex:1}
+  header .who{font-size:.88rem;text-align:right;opacity:.95}
+  main{max-width:980px;margin:0 auto;padding:18px 14px 48px}
+  main.narrow{max-width:560px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+        padding:20px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(10,53,96,.06)}
+  h1{font-size:1.45rem;margin:.1em 0 .4em;color:var(--navy)}
+  h2{font-size:1.15rem;margin:.1em 0 .6em;color:var(--navy)}
+  p{margin:.5em 0}
+  .muted{color:var(--muted)}
+  .small{font-size:.9rem}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  input[type=text],input[type=email],input[type=password],input[type=date],
+  input[type=number],input[type=search],input[type=file],select,textarea{
+    width:100%;font-size:1.02rem;padding:11px;min-height:48px;border:1.5px solid var(--border);
+    border-radius:10px;background:#fff;color:var(--text);font-family:inherit}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(245,130,11,.35);border-color:var(--orange)}
+  .code-input{font-size:1.3rem!important;text-align:center;letter-spacing:.06em;
+    font-family:ui-monospace,Consolas,monospace;text-transform:uppercase}
+  button,.btn{display:inline-block;border:0;border-radius:10px;cursor:pointer;min-height:48px;
+    font-size:1rem;font-weight:700;padding:11px 18px;text-decoration:none;text-align:center}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-primary:hover{background:var(--orange-dark)}
+  .btn-block{width:100%}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--border)}
+  .btn-danger{background:#fff;color:var(--err);border:1.5px solid #f0c4c0;padding:7px 12px;font-size:.92rem}
+  .btn-small{padding:7px 12px;font-size:.92rem}
+  button:disabled{opacity:.55;cursor:wait}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+  .row>*{flex:1;min-width:150px}
+  .row>.shrink{flex:0 0 auto;min-width:0}
+  .alert{border-radius:10px;padding:13px 15px;margin:14px 0;font-size:1rem}
+  .alert-error{background:var(--err-bg);color:var(--err);border:1px solid #f0c4c0}
+  .alert-ok{background:var(--ok-bg);color:var(--ok);border:1px solid #bfe3cf}
+  .alert-info{background:#eaf1f9;color:var(--navy);border:1px solid var(--border)}
+  .alert-warn{background:var(--warn-bg);color:var(--warn);border:1px solid #ecd9a0}
+  .hidden{display:none!important}
+  .center{text-align:center}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  nav.tabs button{background:#fff;color:var(--navy);border:1.5px solid var(--border);position:relative}
+  nav.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+  .stat{background:var(--bg);border:1px solid var(--border);border-radius:12px;
+    padding:14px 10px;text-align:center}
+  .stat b{display:block;font-size:1.9rem;color:var(--navy);line-height:1.1}
+  .stat span{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .stat.danger b{color:var(--err)} .stat.warn b{color:var(--warn)} .stat.ok b{color:var(--ok)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:7px 0}
+  .bar-row .bar-label{flex:0 0 130px;font-size:.92rem}
+  .bar-track{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:999px;height:18px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--navy);border-radius:999px;min-width:0;transition:width .3s}
+  .bar-fill.orange{background:var(--orange)} .bar-fill.green{background:var(--ok)}
+  .bar-fill.gray{background:#93a5b8} .bar-fill.red{background:var(--err)} .bar-fill.yellow{background:#e0a800}
+  .bar-row .bar-value{flex:0 0 36px;text-align:right;font-weight:700}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:760px;background:#fff}
+  th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:.95rem;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
+  tr.row-atrasado td{background:var(--err-bg)}
+  tr.row-vencendo td{background:var(--warn-bg)}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700;white-space:nowrap}
+  .pill-recebido{background:var(--warn-bg);color:var(--warn)}
+  .pill-em_analise{background:#eaf1f9;color:var(--navy)}
+  .pill-respondido{background:var(--ok-bg);color:var(--ok)}
+  .pill-arquivado{background:#eceff3;color:var(--muted)}
+  .pill-atrasado{background:var(--err);color:#fff}
+  .pill-vencendo{background:#e0a800;color:#3a2c00}
+  .check{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600}
+  .check input{width:22px;height:22px;accent-color:var(--orange)}
+  .list-item{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--border)}
+  .list-item:last-child{border-bottom:0}
+  .list-item .grow{flex:1;min-width:0}
+  .history-item{font-size:.93rem;padding:7px 4px;border-bottom:1px dashed var(--border)}
+  .history-item:last-child{border-bottom:0}
+  footer{max-width:980px;margin:0 auto;padding:0 14px 30px;color:var(--muted);
+    font-size:.88rem;text-align:center}
+  .spinner{display:inline-block;width:20px;height:20px;border:3px solid var(--border);
+    border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite;
+    vertical-align:-4px;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:8px 0}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+
+  /* ---------- Celular: telas maiores e legíveis (19/12/2026) ----------
+     1) Celular normal (largura até 720px): fonte base maior, cartões
+        2 por fileira, abas/botões grandes para o dedo.
+     2) Celular que reporta largura de desktop (~980px encolhida, ex.:
+        modo desktop do navegador): mesma estrutura mobile, com a fonte
+        raiz bem maior para compensar o encolhimento. O formato alto e
+        estreito (aspect-ratio) evita atingir tablet/computador de verdade. */
+  @media (max-width:720px){ html{font-size:17.5px} }
+  @media (hover:none) and (pointer:coarse) and (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:3/5),
+         (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:3/5){
+    html{font-size:30px}
+  }
+  @media (max-width:720px),
+         (hover:none) and (pointer:coarse) and (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:3/5),
+         (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:3/5){
+    body{line-height:1.5}
+    header{flex-wrap:wrap;padding:.8rem 1rem;gap:.7rem}
+    header img{width:3.2rem;height:3.2rem}
+    header .brand{font-size:1.35rem}
+    header .subtitle{font-size:.95rem}
+    header .spacer{display:none}
+    header .who{max-width:100%;width:100%;text-align:left;font-size:.95rem}
+    main{max-width:100%;padding:1rem .8rem 3rem}
+    main.narrow,main.wide{max-width:100%}
+    .card{padding:1.15rem 1rem;margin-bottom:1rem}
+    h1{font-size:1.6rem}
+    h2{font-size:1.3rem}
+    .small{font-size:.95rem}
+    label{font-size:1.02rem;margin:1rem 0 .4rem}
+    input[type=text],input[type=email],input[type=password],input[type=date],
+    input[type=number],input[type=search],input[type=file],select,textarea{
+      font-size:1.05rem;padding:.85rem;min-height:3rem}
+    .code-input{font-size:1.3rem!important;padding:.9rem}
+    button,.btn{min-height:3rem;font-size:1.05rem;padding:.8rem 1.1rem}
+    .btn-small,.btn-danger{min-height:3rem;font-size:.98rem;padding:.6rem .9rem}
+    .alert{font-size:1.02rem;padding:.9rem 1rem}
+    nav.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.55rem}
+    nav.tabs button{min-height:3.1rem;font-size:1rem;padding:.7rem .5rem}
+    .stat-grid{grid-template-columns:1fr 1fr;gap:.7rem}
+    .stat{padding:1rem .6rem}
+    .stat b{font-size:2.2rem}
+    .stat span{font-size:.88rem}
+    .row{flex-direction:column;align-items:stretch;gap:.7rem}
+    .row>*{min-width:0;width:100%}
+    .row>.shrink{width:auto}
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    th,td{font-size:1rem;padding:.75rem}
+    th{font-size:.9rem}
+    .pill{font-size:.88rem;padding:.2rem .7rem}
+    .list-item{padding:.85rem .2rem;flex-wrap:wrap}
+    .list-item .grow{min-width:0}
+    .check{font-size:1.02rem}
+    .check input{width:1.6rem;height:1.6rem;flex:none}
+    .bar-row .bar-label{flex-basis:7.5rem;font-size:1rem}
+    .history-item{font-size:1rem;padding:.6rem .2rem}
+    .legend{font-size:.95rem}
+    footer{max-width:100%;font-size:.95rem;padding:0 1rem 2rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="PrevTech">
+  <div>
+    <div class="brand">PREV<span>TECH</span></div>
+    <div class="subtitle">Controle de Protocolos e Ofícios</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="who hidden" id="header-who"></div>
+</header>
+
+<main id="main" class="narrow">
+
+  <!-- Ativação (primeiro acesso), login e recuperação de senha -->
+  <section id="view-auth">
+    <div class="card" id="auth-loading">
+      <p><span class="spinner"></span>Conectando ao servidor…</p>
+      <p class="muted small">Na primeira vez do dia pode levar até um minuto. Aguarde, por favor.</p>
+    </div>
+    <div class="alert alert-warn hidden" id="license-alert" role="alert"></div>
+
+    <div class="card hidden" id="auth-activation">
+      <h1>Ative o sistema</h1>
+      <p class="muted">No <strong>primeiro acesso</strong>, informe o código de licença
+      do instituto (começa com <strong>PROT-</strong>). Você vai criar o instituto e o
+      usuário administrador; depois, toda a equipe entra com e-mail e senha.</p>
+      <form id="activation-form">
+        <label for="activation-code">Código de ativação</label>
+        <input id="activation-code" class="code-input" type="text" autocomplete="off"
+               placeholder="PROT-XXXX-XXXX-XXXX" maxlength="19" required>
+        <div class="alert alert-error hidden" id="activation-error" role="alert"></div>
+        <p style="margin-top:18px">
+          <button class="btn-primary btn-block" id="activation-submit" type="submit">Continuar</button>
+        </p>
+      </form>
+      <p class="center"><button class="btn-ghost" id="goto-login" type="button">Já tenho usuário e senha</button></p>
+    </div>
+
+    <div class="card hidden" id="auth-setup">
+      <h1>Primeiro acesso</h1>
+      <p class="muted">Código aceito! Agora crie o instituto e o
+      <strong>usuário administrador</strong> (quem vai cadastrar a equipe).</p>
+      <form id="setup-form">
+        <label for="setup-institute">Nome do instituto</label>
+        <input id="setup-institute" type="text" maxlength="160" required
+               placeholder="Instituto de Previdência dos Servidores de…">
+        <label for="setup-admin-name">Seu nome (administrador)</label>
+        <input id="setup-admin-name" type="text" maxlength="120" autocomplete="name" required>
+        <label for="setup-admin-email">Seu e-mail (será seu login)</label>
+        <input id="setup-admin-email" type="email" maxlength="160" autocomplete="email" required>
+        <label for="setup-admin-password">Crie uma senha (mínimo 8 caracteres)</label>
+        <input id="setup-admin-password" type="password" minlength="8" maxlength="128"
+               autocomplete="new-password" required>
+        <div class="alert alert-error hidden" id="setup-error" role="alert"></div>
+        <p style="margin-top:18px">
+          <button class="btn-primary btn-block" id="setup-submit" type="submit">Criar instituto e entrar</button>
+        </p>
+      </form>
+      <p class="center"><button class="btn-ghost" id="setup-back" type="button">Voltar</button></p>
+    </div>
+
+    <div class="card hidden" id="auth-login">
+      <h1>Entrar</h1>
+      <p class="muted" id="login-subtitle">Entre com o e-mail e a senha cadastrados pelo administrador do instituto.</p>
+      <form id="login-form">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" maxlength="160" autocomplete="email" required>
+        <label for="login-password">Senha</label>
+        <input id="login-password" type="password" maxlength="128" autocomplete="current-password" required>
+        <div class="alert alert-error hidden" id="login-error" role="alert"></div>
+        <p style="margin-top:18px">
+          <button class="btn-primary btn-block" id="login-submit" type="submit">Entrar</button>
+        </p>
+      </form>
+      <p class="center"><button class="btn-ghost" id="goto-forgot" type="button">Esqueci minha senha</button></p>
+      <p class="center"><button class="btn-ghost" id="goto-activation" type="button">Primeiro acesso com código PROT</button></p>
+    </div>
+
+    <div class="card hidden" id="auth-forgot">
+      <h1>Esqueci minha senha</h1>
+      <p class="muted">Informe o e-mail do seu cadastro. Se ele estiver cadastrado,
+      você receberá as orientações para criar uma nova senha.</p>
+      <form id="forgot-form">
+        <label for="forgot-email">E-mail</label>
+        <input id="forgot-email" type="email" maxlength="160" autocomplete="email" required>
+        <div class="alert alert-error hidden" id="forgot-error" role="alert"></div>
+        <div class="alert alert-ok hidden" id="forgot-ok" role="status"></div>
+        <p style="margin-top:18px">
+          <button class="btn-primary btn-block" id="forgot-submit" type="submit">Enviar orientações</button>
+        </p>
+      </form>
+      <p class="center"><button class="btn-ghost" id="forgot-back" type="button">Voltar para entrar</button></p>
+    </div>
+  </section>
+
+  <!-- Sistema (equipe logada) -->
+  <section id="view-app" class="hidden">
+    <nav class="tabs">
+      <button type="button" data-tab="dashboard" class="active">Dashboard</button>
+      <button type="button" data-tab="items">Protocolos</button>
+      <button type="button" data-tab="users" id="tab-btn-users" class="hidden">Usuários</button>
+      <button type="button" data-tab="account">Minha conta</button>
+    </nav>
+    <div class="alert alert-warn hidden" id="license-warn" role="alert"></div>
+    <div class="alert alert-error hidden" id="app-error" role="alert"></div>
+    <div class="alert alert-ok hidden" id="app-ok" role="status"></div>
+
+    <!-- Dashboard -->
+    <div id="tab-dashboard">
+      <div class="card">
+        <h2>Resumo dos protocolos e ofícios</h2>
+        <p class="muted small" id="dashboard-today"></p>
+        <div class="stat-grid">
+          <div class="stat"><b id="stat-total">–</b><span>Total</span></div>
+          <div class="stat warn"><b id="stat-recebidos">–</b><span>Recebidos</span></div>
+          <div class="stat"><b id="stat-analise">–</b><span>Em análise</span></div>
+          <div class="stat danger"><b id="stat-atrasados">–</b><span>Atrasados</span></div>
+          <div class="stat warn"><b id="stat-vencendo">–</b><span>Vencendo</span></div>
+          <div class="stat ok"><b id="stat-respondidos">–</b><span>Respondidos</span></div>
+        </div>
+        <div id="dashboard-chart"></div>
+        <p class="muted small" id="dashboard-license"></p>
+        <p style="margin-top:16px">
+          <button class="btn-primary" id="dashboard-new" type="button">Novo protocolo</button>
+          <button class="btn-ghost" id="dashboard-export" type="button">Exportar CSV</button>
+          <button class="btn-ghost" id="dashboard-goto-items" type="button">Ir para protocolos</button>
+        </p>
+      </div>
+      <div class="card">
+        <h2>Próximos prazos</h2>
+        <div id="dashboard-deadlines"><p class="muted">Carregando…</p></div>
+      </div>
+    </div>
+
+    <!-- Lista -->
+    <div id="tab-items" class="hidden">
+      <div class="card">
+        <h2>Pesquisar e filtrar</h2>
+        <form id="filter-form">
+          <div class="row">
+            <div style="flex:2">
+              <label for="filter-busca">Buscar</label>
+              <input id="filter-busca" type="search" placeholder="Número, remetente, assunto ou responsável">
+            </div>
+            <div>
+              <label for="filter-status">Status</label>
+              <select id="filter-status">
+                <option value="">Todos</option>
+                <option value="recebido">Recebido</option>
+                <option value="em_analise">Em análise</option>
+                <option value="respondido">Respondido</option>
+                <option value="arquivado">Arquivado</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-setor">Setor</label>
+              <select id="filter-setor"><option value="">Todos</option></select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn-navy shrink" type="submit">Filtrar</button>
+            <button class="btn-ghost shrink" id="filter-clear" type="button">Limpar</button>
+            <span class="shrink" style="flex:1"></span>
+            <button class="btn-ghost shrink" id="items-export" type="button">Exportar CSV</button>
+            <button class="btn-primary shrink" id="item-new" type="button">Novo protocolo</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card hidden" id="item-form-card">
+        <h2 id="item-form-title">Cadastrar novo protocolo / ofício</h2>
+        <form id="item-form">
+          <div class="row">
+            <div>
+              <label for="item-numero">Número *</label>
+              <input id="item-numero" type="text" maxlength="80" required placeholder="Ex.: 123/2026">
+            </div>
+            <div>
+              <label for="item-tipo">Tipo</label>
+              <input id="item-tipo" type="text" maxlength="60" list="tipos-list" placeholder="Ex.: Ofício">
+              <datalist id="tipos-list">
+                <option value="Ofício"></option>
+                <option value="Protocolo"></option>
+                <option value="Requerimento"></option>
+                <option value="Memorando"></option>
+                <option value="Outro"></option>
+              </datalist>
+            </div>
+          </div>
+          <label for="item-remetente">Remetente *</label>
+          <input id="item-remetente" type="text" maxlength="160" required placeholder="Quem enviou o documento">
+          <label for="item-assunto">Assunto *</label>
+          <input id="item-assunto" type="text" maxlength="240" required placeholder="Assunto do documento">
+          <div class="row">
+            <div>
+              <label for="item-setor">Setor</label>
+              <input id="item-setor" type="text" maxlength="120" list="setores-list" placeholder="Setor responsável">
+              <datalist id="setores-list"></datalist>
+            </div>
+            <div>
+              <label for="item-responsavel">Responsável</label>
+              <input id="item-responsavel" type="text" maxlength="120" placeholder="Nome do responsável">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="item-data-recebimento">Data de recebimento</label>
+              <input id="item-data-recebimento" type="date">
+            </div>
+            <div>
+              <label for="item-prazo">Prazo para resposta</label>
+              <input id="item-prazo" type="date">
+            </div>
+            <div class="hidden" id="item-status-row">
+              <label for="item-status">Status</label>
+              <select id="item-status">
+                <option value="recebido">Recebido</option>
+                <option value="em_analise">Em análise</option>
+                <option value="respondido">Respondido</option>
+                <option value="arquivado">Arquivado</option>
+              </select>
+            </div>
+          </div>
+          <label for="item-descricao">Descrição / observações</label>
+          <textarea id="item-descricao" maxlength="4000" placeholder="Detalhes do documento (opcional)"></textarea>
+          <div class="alert alert-error hidden" id="item-form-error" role="alert"></div>
+          <p style="margin-top:16px">
+            <button class="btn-primary" id="item-form-submit" type="submit">Cadastrar</button>
+            <button class="btn-ghost" id="item-form-cancel" type="button">Cancelar</button>
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Registros <span class="muted" id="items-count"></span></h2>
+        <div class="legend">
+          <span><i style="background:var(--err-bg);border:1px solid #f0c4c0"></i>Atrasado</span>
+          <span><i style="background:var(--warn-bg);border:1px solid #ecd9a0"></i>Vencendo</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Número</th><th>Tipo</th><th>Remetente / Assunto</th>
+                <th>Setor</th><th>Responsável</th><th>Status</th>
+                <th>Recebido em</th><th>Prazo</th><th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="items-tbody"></tbody>
+          </table>
+        </div>
+        <p class="muted hidden" id="items-empty">Nenhum registro encontrado para os filtros aplicados.</p>
+      </div>
+    </div>
+
+    <!-- Detalhe -->
+    <div id="tab-detail" class="hidden">
+      <p><button class="btn-ghost" id="detail-back" type="button">← Voltar para a lista</button></p>
+      <div class="card">
+        <h2 id="detail-title">Detalhes do protocolo</h2>
+        <div id="detail-body"><p class="muted">Carregando…</p></div>
+        <form id="detail-status-form">
+          <div class="row">
+            <div>
+              <label for="detail-status">Mudar status</label>
+              <select id="detail-status">
+                <option value="recebido">Recebido</option>
+                <option value="em_analise">Em análise</option>
+                <option value="respondido">Respondido</option>
+                <option value="arquivado">Arquivado</option>
+              </select>
+            </div>
+            <button class="btn-navy shrink" id="detail-status-submit" type="submit">Salvar status</button>
+          </div>
+          <div class="alert alert-error hidden" id="detail-status-error" role="alert"></div>
+        </form>
+        <p style="margin-top:16px">
+          <button class="btn-navy" id="detail-edit" type="button">Editar</button>
+          <button class="btn-danger hidden" id="detail-delete" type="button">Excluir protocolo</button>
+        </p>
+      </div>
+      <div class="card">
+        <h2>Anexos <span class="muted" id="attachments-count"></span></h2>
+        <div id="attachments-list"></div>
+        <form id="attachment-form">
+          <label for="attachment-file">Anexar arquivo (PDF, imagem, Word, Excel, texto ou ZIP — até 5 MB)</label>
+          <input id="attachment-file" type="file"
+                 accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.xls,.xlsx,.odt,.ods,.txt,.csv,.zip">
+          <div class="alert alert-error hidden" id="attachment-error" role="alert"></div>
+          <p style="margin-top:14px">
+            <button class="btn-primary" id="attachment-submit" type="submit">Enviar anexo</button>
+          </p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Histórico</h2>
+        <div id="history-list"></div>
+      </div>
+    </div>
+
+    <!-- Usuários -->
+    <div id="tab-users" class="hidden">
+      <div class="card">
+        <h2 id="user-form-title">Criar usuário</h2>
+        <form id="user-form">
+          <div class="row">
+            <div>
+              <label for="user-name">Nome</label>
+              <input id="user-name" type="text" maxlength="120" required>
+            </div>
+            <div>
+              <label for="user-email">E-mail (login)</label>
+              <input id="user-email" type="email" maxlength="160" required>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="user-role">Tipo</label>
+              <select id="user-role">
+                <option value="user">Usuário</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <div>
+              <label for="user-password" id="user-password-label">Senha (mínimo 8 caracteres)</label>
+              <input id="user-password" type="password" maxlength="128" autocomplete="new-password"
+                     placeholder="Senha do usuário">
+            </div>
+          </div>
+          <label class="check hidden" id="user-active-row">
+            <input type="checkbox" id="user-active" checked> Usuário ativo
+          </label>
+          <div class="alert alert-error hidden" id="user-form-error" role="alert"></div>
+          <p style="margin-top:16px">
+            <button class="btn-primary" id="user-form-submit" type="submit">Criar usuário</button>
+            <button class="btn-ghost hidden" id="user-form-cancel" type="button">Cancelar edição</button>
+          </p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Equipe do instituto</h2>
+        <div id="users-list"></div>
+      </div>
+    </div>
+
+    <!-- Minha conta / licença -->
+    <div id="tab-account" class="hidden">
+      <div class="card">
+        <h2>Minha conta</h2>
+        <div id="account-info"></div>
+      </div>
+      <div class="card">
+        <h2>Minha licença</h2>
+        <div id="license-info"></div>
+        <p class="muted small">A licença é do instituto: toda a equipe usa o mesmo sistema,
+        cada pessoa com seu e-mail e senha. Se a licença vencer ou for bloqueada,
+        o acesso fecha até a renovação.</p>
+        <p><button class="btn-ghost" id="account-export" type="button">Exportar protocolos (CSV)</button></p>
+      </div>
+      <div class="card">
+        <h2>Trocar minha senha</h2>
+        <form id="password-form">
+          <label for="password-current">Senha atual</label>
+          <input id="password-current" type="password" maxlength="128" autocomplete="current-password" required>
+          <label for="password-new">Nova senha (mínimo 8 caracteres)</label>
+          <input id="password-new" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+          <div class="alert alert-error hidden" id="password-error" role="alert"></div>
+          <p style="margin-top:16px">
+            <button class="btn-primary" id="password-submit" type="submit">Trocar senha</button>
+          </p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Instalar o aplicativo</h2>
+        <p class="muted">No celular, abra o menu do navegador e toque em
+        <strong>Adicionar à tela inicial</strong> / <strong>Instalar aplicativo</strong>
+        para usar como app.</p>
+        <p><button class="btn-danger" id="logout" type="button">Sair</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  PrevTech - Controle de Protocolos e Ofícios<br>
+  Sistema desenvolvido por Domingos Barroso Neto
+</footer>
+
+<script>
+"use strict";
+/*PURE-START*/
+// Funções puras (testáveis fora do navegador): datas, status, licença e código.
+function formatDateBR(dateOnly) {
+  if (!dateOnly) return "-";
+  var parts = String(dateOnly).slice(0, 10).split("-");
+  if (parts.length !== 3) return String(dateOnly);
+  return parts[2] + "/" + parts[1] + "/" + parts[0];
+}
+function formatDateTimeBR(iso) {
+  if (!iso) return "-";
+  var date = new Date(iso);
+  if (isNaN(date.getTime())) return String(iso);
+  return date.toLocaleString("pt-BR", { timeZone: "America/Fortaleza" });
+}
+function statusLabel(status) {
+  return {
+    recebido: "Recebido",
+    em_analise: "Em análise",
+    respondido: "Respondido",
+    arquivado: "Arquivado"
+  }[status] || status || "-";
+}
+function prazoLabel(item) {
+  if (!item || item.diasParaPrazo === null || item.diasParaPrazo === undefined) return "";
+  var dias = Number(item.diasParaPrazo);
+  if (isNaN(dias)) return "";
+  if (dias < 0) return "atrasado há " + Math.abs(dias) + " dia(s)";
+  if (dias === 0) return "vence hoje";
+  return "faltam " + dias + " dia(s)";
+}
+function daysUntil(dateOnly, todayISO) {
+  if (!dateOnly || !todayISO) return null;
+  var a = String(dateOnly).slice(0, 10).split("-").map(Number);
+  var b = String(todayISO).slice(0, 10).split("-").map(Number);
+  if (a.length !== 3 || b.length !== 3 || a.some(isNaN) || b.some(isNaN)) return null;
+  return Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - Date.UTC(b[0], b[1] - 1, b[2])) / 86400000);
+}
+function licenseStatus(expiresAt, todayISO) {
+  var days = daysUntil(expiresAt, todayISO);
+  if (days === null) return { key: "desconhecida", label: "Validade da licença não informada.", days: null };
+  if (days < 0) return { key: "expirada", label: "Licença expirada em " + formatDateBR(expiresAt) + ".", days: days };
+  if (days <= 30) return { key: "vencendo", label: "Licença vence em " + days + (days === 1 ? " dia" : " dias") + " (" + formatDateBR(expiresAt) + "). Renove para não parar.", days: days };
+  return { key: "ok", label: "Licença válida até " + formatDateBR(expiresAt) + ".", days: days };
+}
+function isLicenseError(status, message) {
+  return (status === 401 || status === 403) &&
+    /licen|expir|revog|bloque|vencid|suspens/i.test(String(message || ""));
+}
+function normalizeCode(text) {
+  return String(text || "").trim().toUpperCase().replace(/\s/g, "");
+}
+function escapeHtml(value) {
+  return String(value === null || value === undefined ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+/*PURE-END*/
+
+var DEFAULT_API_BASE = "https://prevtech-license-server.onrender.com";
+var TOKEN_KEY = "prevtech-protocolos-token";
+var API_KEY = "prevtech-protocolos-api";
+var API_PREFIX = "/v1/protocolos";
+
+// Para teste local contra um servidor na sua máquina, abra a página com
+// ?api=http://localhost:3333 (fica salvo no aparelho). Sem isso, usa o
+// servidor oficial. Ver README.
+function apiBase() {
+  try {
+    var params = new URLSearchParams(location.search);
+    var fromUrl = params.get("api");
+    if (fromUrl && /^https?:\/\//.test(fromUrl)) {
+      localStorage.setItem(API_KEY, fromUrl.replace(/\/+$/, ""));
+    }
+    return localStorage.getItem(API_KEY) || DEFAULT_API_BASE;
+  } catch (e) {
+    return DEFAULT_API_BASE;
+  }
+}
+
+var state = {
+  token: null,
+  user: null,
+  institute: null,
+  license: null,
+  items: [],
+  editingItemId: null,
+  detailItem: null,
+  editingUserId: null,
+  activationCode: ""
+};
+
+function $(id) { return document.getElementById(id); }
+function show(id) { $(id).classList.remove("hidden"); }
+function hide(id) { $(id).classList.add("hidden"); }
+function showError(id, message) {
+  var el = $(id);
+  el.textContent = message;
+  el.classList.remove("hidden");
+}
+function hideError(id) { $(id).classList.add("hidden"); }
+function todayISO() {
+  // Data de hoje no fuso do instituto (America/Fortaleza), formato AAAA-MM-DD.
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Fortaleza" });
+}
+function instituteName() {
+  if (!state.institute) return "";
+  return state.institute.displayName || state.institute.name || "";
+}
+function licenseExpiresAt() {
+  if (!state.license) return null;
+  return state.license.expiresAt || state.license.validUntil ||
+    state.license.expires || state.license.licenseExpiresAt || null;
+}
+
+function setBusy(buttonId, busy, busyText) {
+  var button = $(buttonId);
+  if (!button) return;
+  if (busy) {
+    button.dataset.originalText = button.textContent;
+    button.textContent = busyText || "Aguarde…";
+    button.disabled = true;
+  } else {
+    button.textContent = button.dataset.originalText || button.textContent;
+    button.disabled = false;
+  }
+}
+
+function appMessage(message, isError) {
+  if (isError) {
+    hide("app-ok");
+    showError("app-error", message);
+  } else {
+    hide("app-error");
+    var el = $("app-ok");
+    el.textContent = message;
+    el.classList.remove("hidden");
+    setTimeout(function () { el.classList.add("hidden"); }, 4000);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function api(path, options) {
+  options = options || {};
+  var headers = { "content-type": "application/json" };
+  if (state.token) headers["authorization"] = "Bearer " + state.token;
+  var response;
+  try {
+    response = await fetch(apiBase() + API_PREFIX + path, {
+      method: options.method || "GET",
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+  } catch (e) {
+    throw new Error("Não foi possível conectar ao servidor. Confira sua internet e tente de novo.");
+  }
+  var data = null;
+  try { data = await response.json(); } catch (e) { /* resposta sem JSON */ }
+  if (!response.ok) {
+    // Contrato: erros {error:"..."} em pt-BR (message aceito por segurança).
+    var message = (data && (data.error || data.message)) || "Algo deu errado. Tente de novo.";
+    var error = new Error(message);
+    error.status = response.status;
+    var isAuthPath = path.indexOf("/login") !== -1 ||
+      path.indexOf("/setup") !== -1 || path.indexOf("/forgot-password") !== -1;
+    if (state.token && !isAuthPath) {
+      if (isLicenseError(response.status, message)) {
+        logout("license", message);
+      } else if (response.status === 401) {
+        logout("session");
+      }
+    }
+    throw error;
+  }
+  return data;
+}
+
+// Download autenticado (anexo e CSV): busca o blob com Bearer e salva.
+async function downloadBlob(path, fallbackName) {
+  var response;
+  try {
+    response = await fetch(apiBase() + API_PREFIX + path, {
+      headers: { authorization: "Bearer " + state.token }
+    });
+  } catch (e) {
+    throw new Error("Não foi possível conectar ao servidor. Confira sua internet e tente de novo.");
+  }
+  if (!response.ok) {
+    var data = null;
+    try { data = await response.json(); } catch (e) { /* sem JSON */ }
+    var message = (data && (data.error || data.message)) || "Não foi possível baixar o arquivo.";
+    if (isLicenseError(response.status, message)) logout("license", message);
+    else if (response.status === 401) logout("session");
+    throw new Error(message);
+  }
+  var blob = await response.blob();
+  var disposition = response.headers.get("content-disposition") || "";
+  var match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition);
+  var fileName = fallbackName;
+  if (match) {
+    try { fileName = decodeURIComponent(match[1]); } catch (e) { fileName = match[1]; }
+  }
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 2000);
+  return fileName;
+}
+
+function saveSession(data) {
+  state.token = data.token;
+  state.user = data.user;
+  state.institute = data.institute;
+  state.license = data.license ||
+    (data.licenseExpiresAt ? { expiresAt: data.licenseExpiresAt } : null);
+  try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) { /* sem armazenamento */ }
+}
+
+function showAuthCard(id) {
+  ["auth-loading", "auth-activation", "auth-setup", "auth-login", "auth-forgot"]
+    .forEach(function (name) { $(name).classList.toggle("hidden", name !== id); });
+}
+
+function logout(reason, licenseMessage) {
+  state.token = null;
+  state.user = null;
+  state.institute = null;
+  state.license = null;
+  state.items = [];
+  state.detailItem = null;
+  state.editingItemId = null;
+  try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ok */ }
+  $("header-who").classList.add("hidden");
+  hide("view-app");
+  show("view-auth");
+  $("main").classList.add("narrow");
+  showAuthCard("auth-login");
+  hideError("login-error");
+  if (reason === "license") {
+    showError("license-alert",
+      "⚠️ " + (licenseMessage || "Sua licença expirou ou foi bloqueada.") +
+      " O acesso fica fechado até a renovação. Fale com quem vendeu o sistema para renovar o código PROT do instituto.");
+  } else {
+    hideError("license-alert");
+    if (reason === "session") showError("login-error", "Sua sessão terminou. Entre novamente.");
+  }
+}
+
+function renderLicenseWarn() {
+  var status = licenseStatus(licenseExpiresAt(), todayISO());
+  if (status.key === "vencendo" || status.key === "expirada") {
+    showError("license-warn", "⚠️ " + status.label);
+  } else {
+    hideError("license-warn");
+  }
+  $("dashboard-license").textContent = status.label;
+}
+
+function enterApp() {
+  hide("view-auth");
+  show("view-app");
+  $("main").classList.remove("narrow");
+  var who = $("header-who");
+  who.innerHTML = "<strong>" + escapeHtml(instituteName()) + "</strong><br>" +
+    escapeHtml(state.user.name) + (state.user.role === "admin" ? " (administrador)" : "");
+  who.classList.remove("hidden");
+  if (state.user.role === "admin") show("tab-btn-users"); else hide("tab-btn-users");
+  renderLicenseWarn();
+  renderAccount();
+  switchTab("dashboard");
+}
+
+function switchTab(tab) {
+  ["dashboard", "items", "users", "account"].forEach(function (name) {
+    $("tab-" + name).classList.toggle("hidden", name !== tab);
+  });
+  hide("tab-detail");
+  document.querySelectorAll("nav.tabs button").forEach(function (button) {
+    button.classList.toggle("active", button.dataset.tab === tab);
+  });
+  if (tab === "dashboard") loadDashboard();
+  if (tab === "items") loadItems();
+  if (tab === "users") loadUsers();
+}
+
+function alertPills(item) {
+  var pills = "";
+  if (item.atrasado) pills += ' <span class="pill pill-atrasado">ATRASADO</span>';
+  else if (item.vencendo) pills += ' <span class="pill pill-vencendo">VENCENDO</span>';
+  return pills;
+}
+function itemStatusPill(item) {
+  return '<span class="pill pill-' + escapeHtml(item.status) + '">' +
+    escapeHtml(item.statusLabel || statusLabel(item.status)) + "</span>" + alertPills(item);
+}
+
+// --- Dashboard ---
+
+async function loadDashboard() {
+  try {
+    var data = await api("/dashboard");
+    var byStatus = data.byStatus || {};
+    $("dashboard-today").textContent = data.today
+      ? "Hoje: " + formatDateBR(data.today) : "";
+    $("stat-total").textContent = data.total;
+    $("stat-recebidos").textContent = byStatus.recebido || 0;
+    $("stat-analise").textContent = byStatus.em_analise || 0;
+    $("stat-respondidos").textContent = byStatus.respondido || 0;
+    $("stat-atrasados").textContent = data.atrasados;
+    $("stat-vencendo").textContent = data.vencendo;
+    renderLicenseWarn();
+
+    var max = Math.max(1, data.total || 0);
+    var bars = [
+      ["Recebidos", byStatus.recebido || 0, "orange"],
+      ["Em análise", byStatus.em_analise || 0, ""],
+      ["Respondidos", byStatus.respondido || 0, "green"],
+      ["Arquivados", byStatus.arquivado || 0, "gray"],
+      ["Atrasados", data.atrasados || 0, "red"],
+      ["Vencendo", data.vencendo || 0, "yellow"]
+    ];
+    $("dashboard-chart").innerHTML = bars.map(function (bar) {
+      var pct = Math.round((bar[1] / max) * 100);
+      return '<div class="bar-row"><span class="bar-label">' + bar[0] + "</span>" +
+        '<span class="bar-track"><span class="bar-fill ' + bar[2] + '" style="width:' + pct + '%"></span></span>' +
+        '<span class="bar-value">' + bar[1] + "</span></div>";
+    }).join("");
+
+    var deadlines = $("dashboard-deadlines");
+    var proximos = data.proximosPrazos || [];
+    if (!proximos.length) {
+      deadlines.innerHTML = '<p class="muted">Nenhum protocolo aberto com prazo.</p>';
+    } else {
+      deadlines.innerHTML = proximos.map(function (item) {
+        var when = prazoLabel(item);
+        var whenHtml = item.atrasado
+          ? '<strong style="color:var(--err)">' + escapeHtml(when) + "</strong>"
+          : item.vencendo
+            ? '<strong style="color:var(--warn)">' + escapeHtml(when) + "</strong>"
+            : escapeHtml(when);
+        return '<div class="list-item"><div class="grow"><strong>' +
+          escapeHtml(item.numero) + " — " + escapeHtml(item.assunto) + "</strong>" +
+          alertPills(item) +
+          '<br><span class="muted small">' + escapeHtml(item.remetente || "") +
+          " · Prazo " + formatDateBR(item.prazo) +
+          (when ? " · " + whenHtml : "") +
+          (item.setor ? " · " + escapeHtml(item.setor) : "") +
+          (item.responsavel ? " · " + escapeHtml(item.responsavel) : "") +
+          '</span></div><button class="btn-ghost btn-small" type="button" data-open-item="' +
+          escapeHtml(item.id) + '">Ver</button></div>';
+      }).join("");
+      deadlines.querySelectorAll("[data-open-item]").forEach(function (button) {
+        button.addEventListener("click", function () { openDetail(button.dataset.openItem); });
+      });
+    }
+  } catch (e) {
+    if (state.token) appMessage(e.message, true);
+  }
+}
+
+// --- Lista, filtros e exportação ---
+
+function currentFiltersQuery() {
+  var params = new URLSearchParams();
+  var busca = $("filter-busca").value.trim();
+  var status = $("filter-status").value;
+  var setor = $("filter-setor").value;
+  if (busca) params.set("busca", busca);
+  if (status) params.set("status", status);
+  if (setor) params.set("setor", setor);
+  var query = params.toString();
+  return query ? "?" + query : "";
+}
+
+async function loadItems() {
+  try {
+    var data = await api("/items" + currentFiltersQuery());
+    state.items = data.items || [];
+
+    var setores = data.setores || [];
+    var select = $("filter-setor");
+    var current = select.value;
+    select.innerHTML = '<option value="">Todos</option>' + setores.map(function (name) {
+      return '<option value="' + escapeHtml(name) + '">' + escapeHtml(name) + "</option>";
+    }).join("");
+    select.value = current;
+    $("setores-list").innerHTML = setores.map(function (name) {
+      return '<option value="' + escapeHtml(name) + '">';
+    }).join("");
+
+    $("items-count").textContent = "(" + data.total + ")";
+    $("items-empty").classList.toggle("hidden", data.total > 0);
+    $("items-tbody").innerHTML = state.items.map(function (item) {
+      var rowClass = item.atrasado ? "row-atrasado" : item.vencendo ? "row-vencendo" : "";
+      var prazo = formatDateBR(item.prazo);
+      var when = prazoLabel(item);
+      if (item.prazo && when && (item.status === "recebido" || item.status === "em_analise")) {
+        prazo += "<br>" + (item.atrasado
+          ? "<strong>" + escapeHtml(when) + "</strong>"
+          : escapeHtml(when));
+      }
+      return '<tr class="' + rowClass + '">' +
+        "<td><strong>" + escapeHtml(item.numero) + "</strong></td>" +
+        "<td>" + escapeHtml(item.tipo || "-") + "</td>" +
+        "<td><strong>" + escapeHtml(item.remetente) + "</strong><br>" +
+          '<span class="muted small">' + escapeHtml(item.assunto) + "</span></td>" +
+        "<td>" + escapeHtml(item.setor || "-") + "</td>" +
+        "<td>" + escapeHtml(item.responsavel || "-") + "</td>" +
+        "<td>" + itemStatusPill(item) + "</td>" +
+        "<td>" + formatDateBR(item.dataRecebimento) + "</td>" +
+        "<td>" + prazo + "</td>" +
+        '<td><button class="btn-ghost btn-small" type="button" data-open-item="' +
+          escapeHtml(item.id) + '">Ver</button></td>' +
+        "</tr>";
+    }).join("");
+    $("items-tbody").querySelectorAll("[data-open-item]").forEach(function (button) {
+      button.addEventListener("click", function () { openDetail(button.dataset.openItem); });
+    });
+  } catch (e) {
+    if (state.token) appMessage(e.message, true);
+  }
+}
+
+async function exportCsv() {
+  try {
+    await downloadBlob("/export.csv", "protocolos.csv");
+    appMessage("Arquivo exportado. Abra no Excel (protocolos.csv).", false);
+  } catch (e) {
+    if (state.token) appMessage(e.message, true);
+  }
+}
+
+// --- Formulário de protocolo (criar/editar) ---
+
+function itemFormBody(includeStatus) {
+  var body = {
+    numero: $("item-numero").value.trim(),
+    tipo: $("item-tipo").value.trim() || null,
+    remetente: $("item-remetente").value.trim(),
+    assunto: $("item-assunto").value.trim(),
+    setor: $("item-setor").value.trim() || null,
+    responsavel: $("item-responsavel").value.trim() || null,
+    descricao: $("item-descricao").value.trim() || null,
+    dataRecebimento: $("item-data-recebimento").value || null,
+    prazo: $("item-prazo").value || null
+  };
+  if (includeStatus) body.status = $("item-status").value;
+  return body;
+}
+
+function openItemForm(item) {
+  state.editingItemId = item ? item.id : null;
+  $("item-form-title").textContent = item
+    ? "Editar protocolo " + item.numero
+    : "Cadastrar novo protocolo / ofício";
+  $("item-form-submit").textContent = item ? "Salvar alterações" : "Cadastrar";
+  $("item-numero").value = item ? item.numero || "" : "";
+  $("item-tipo").value = item ? item.tipo || "" : "";
+  $("item-remetente").value = item ? item.remetente || "" : "";
+  $("item-assunto").value = item ? item.assunto || "" : "";
+  $("item-setor").value = item ? item.setor || "" : "";
+  $("item-responsavel").value = item ? item.responsavel || "" : "";
+  $("item-data-recebimento").value = item
+    ? String(item.dataRecebimento || "").slice(0, 10) : todayISO();
+  $("item-prazo").value = item ? String(item.prazo || "").slice(0, 10) : "";
+  $("item-status").value = item ? item.status : "recebido";
+  $("item-status-row").classList.toggle("hidden", !item);
+  $("item-descricao").value = item ? item.descricao || "" : "";
+  hideError("item-form-error");
+  switchTab("items");
+  show("item-form-card");
+  $("item-form-card").scrollIntoView({ behavior: "smooth" });
+  $("item-numero").focus();
+}
+
+async function submitItemForm(event) {
+  event.preventDefault();
+  hideError("item-form-error");
+  setBusy("item-form-submit", true, "Salvando…");
+  try {
+    if (state.editingItemId) {
+      var editingId = state.editingItemId;
+      await api("/items/" + editingId, { method: "PUT", body: itemFormBody(true) });
+      appMessage("Protocolo atualizado.", false);
+      hide("item-form-card");
+      state.editingItemId = null;
+      await loadItems();
+      openDetail(editingId);
+    } else {
+      var data = await api("/items", { method: "POST", body: itemFormBody(false) });
+      appMessage("Protocolo " + (data.item ? data.item.numero : "") + " cadastrado.", false);
+      hide("item-form-card");
+      await loadItems();
+    }
+  } catch (e) {
+    showError("item-form-error", e.message);
+  } finally {
+    setBusy("item-form-submit", false);
+  }
+}
+
+// --- Detalhe ---
+
+async function openDetail(id) {
+  ["dashboard", "items", "users", "account"].forEach(function (name) {
+    $("tab-" + name).classList.add("hidden");
+  });
+  show("tab-detail");
+  $("detail-title").textContent = "Detalhes do protocolo";
+  $("detail-body").innerHTML = '<p class="muted"><span class="spinner"></span>Carregando…</p>';
+  hideError("detail-status-error");
+  try {
+    var data = await api("/items/" + id);
+    state.detailItem = data.item;
+    var item = data.item;
+    $("detail-title").textContent = "Protocolo " + item.numero;
+    $("detail-status").value = item.status;
+    $("detail-delete").classList.toggle("hidden",
+      !state.user || state.user.role !== "admin");
+    var when = prazoLabel(item);
+    var rows = [
+      ["Número", item.numero],
+      ["Tipo", item.tipo || "-"],
+      ["Remetente", item.remetente],
+      ["Assunto", item.assunto],
+      ["Setor", item.setor || "-"],
+      ["Responsável", item.responsavel || "-"],
+      ["Status", item.statusLabel || statusLabel(item.status)],
+      ["Data de recebimento", formatDateBR(item.dataRecebimento)],
+      ["Prazo", formatDateBR(item.prazo) + (when ? " (" + when + ")" : "")],
+      ["Descrição", item.descricao || "-"],
+      ["Cadastrado por", (item.createdByName || "-") + " em " + formatDateTimeBR(item.createdAt)],
+      ["Última atualização", formatDateTimeBR(item.updatedAt)]
+    ];
+    $("detail-body").innerHTML =
+      '<p>' + itemStatusPill(item) + "</p>" +
+      rows.map(function (row) {
+        return '<div class="list-item"><div class="grow"><span class="muted small">' +
+          escapeHtml(row[0]) + "</span><br><strong>" +
+          escapeHtml(row[1]).replace(/\n/g, "<br>") + "</strong></div></div>";
+      }).join("");
+
+    var attachments = data.attachments || [];
+    $("attachments-count").textContent = "(" + attachments.length + ")";
+    $("attachments-list").innerHTML = attachments.length
+      ? attachments.map(function (attachment) {
+          var kb = Math.max(1, Math.round((attachment.sizeBytes || 0) / 1024));
+          return '<div class="list-item"><div class="grow"><strong>' +
+            escapeHtml(attachment.fileName) +
+            '</strong><br><span class="muted small">' + kb + " KB · enviado por " +
+            escapeHtml(attachment.createdByName || "-") + " em " +
+            formatDateTimeBR(attachment.createdAt) +
+            '</span></div>' +
+            '<button class="btn-ghost btn-small" type="button" data-download="' +
+            escapeHtml(attachment.id) + '" data-name="' + escapeHtml(attachment.fileName) +
+            '">Baixar</button>' +
+            '<button class="btn-danger" type="button" data-delete-attachment="' +
+            escapeHtml(attachment.id) + '">Excluir</button></div>';
+        }).join("")
+      : '<p class="muted">Nenhum anexo.</p>';
+    $("attachments-list").querySelectorAll("[data-download]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        downloadAttachment(button.dataset.download, button.dataset.name);
+      });
+    });
+    $("attachments-list").querySelectorAll("[data-delete-attachment]").forEach(function (button) {
+      button.addEventListener("click", async function () {
+        if (!confirm("Excluir este anexo?")) return;
+        try {
+          await api("/items/" + item.id + "/attachments/" + button.dataset.deleteAttachment,
+            { method: "DELETE" });
+          appMessage("Anexo excluído.", false);
+          openDetail(item.id);
+        } catch (e) { if (state.token) appMessage(e.message, true); }
+      });
+    });
+
+    var history = data.history || [];
+    $("history-list").innerHTML = history.length
+      ? history.map(function (entry) {
+          return '<div class="history-item"><strong>' + escapeHtml(entry.action) + "</strong><br>" +
+            '<span class="muted small">Por ' + escapeHtml(entry.userName || "-") + " em " +
+            formatDateTimeBR(entry.createdAt) + "</span></div>";
+        }).join("")
+      : '<p class="muted">Sem histórico.</p>';
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    $("detail-body").innerHTML = "";
+    if (state.token) appMessage(e.message, true);
+  }
+}
+
+async function downloadAttachment(attachmentId, fileName) {
+  try {
+    await downloadBlob(
+      "/items/" + state.detailItem.id + "/attachments/" + attachmentId + "/download",
+      fileName || "anexo");
+  } catch (e) {
+    if (state.token) appMessage(e.message, true);
+  }
+}
+
+function fileToBase64(file) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var result = String(reader.result);
+      resolve(result.slice(result.indexOf(",") + 1));
+    };
+    reader.onerror = function () { reject(new Error("Não foi possível ler o arquivo.")); };
+    reader.readAsDataURL(file);
+  });
+}
+
+// --- Usuários ---
+
+async function loadUsers() {
+  try {
+    var data = await api("/users");
+    var users = data.users || [];
+    $("users-list").innerHTML = users.length ? users.map(function (user) {
+      return '<div class="list-item"><div class="grow"><strong>' + escapeHtml(user.name) + "</strong> " +
+        '<span class="pill ' + (user.role === "admin" ? "pill-em_analise" : "pill-arquivado") + '">' +
+        (user.role === "admin" ? "Administrador" : "Usuário") + "</span> " +
+        (user.active === false ? '<span class="pill pill-recebido">Inativo</span>' : "") +
+        '<br><span class="muted small">' + escapeHtml(user.email) +
+        (user.createdAt ? " · desde " + formatDateBR(user.createdAt) : "") +
+        '</span></div>' +
+        '<button class="btn-ghost btn-small" type="button" data-edit-user="' +
+        escapeHtml(user.id) + '">Editar</button></div>';
+    }).join("") : '<p class="muted">Nenhum usuário cadastrado.</p>';
+    $("users-list").querySelectorAll("[data-edit-user]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var user = users.find(function (entry) {
+          return String(entry.id) === String(button.dataset.editUser);
+        });
+        if (user) openUserForm(user);
+      });
+    });
+  } catch (e) {
+    if (state.token) appMessage(e.message, true);
+  }
+}
+
+function openUserForm(user) {
+  state.editingUserId = user ? user.id : null;
+  $("user-form-title").textContent = user ? "Editar usuário" : "Criar usuário";
+  $("user-form-submit").textContent = user ? "Salvar alterações" : "Criar usuário";
+  $("user-name").value = user ? user.name : "";
+  $("user-email").value = user ? user.email : "";
+  $("user-role").value = user ? user.role : "user";
+  $("user-password").value = "";
+  $("user-password-label").textContent = user
+    ? "Nova senha (opcional — deixe em branco para não alterar)"
+    : "Senha (mínimo 8 caracteres)";
+  $("user-password").placeholder = user ? "Deixar em branco para não alterar" : "Senha do usuário";
+  $("user-active").checked = user ? user.active !== false : true;
+  $("user-active-row").classList.toggle("hidden", !user);
+  $("user-form-cancel").classList.toggle("hidden", !user);
+  hideError("user-form-error");
+  $("user-form-title").scrollIntoView({ behavior: "smooth" });
+}
+
+async function submitUserForm(event) {
+  event.preventDefault();
+  hideError("user-form-error");
+  var password = $("user-password").value;
+  if (password && password.length < 8) {
+    showError("user-form-error", "A senha precisa ter no mínimo 8 caracteres.");
+    return;
+  }
+  if (!state.editingUserId && !password) {
+    showError("user-form-error", "Informe a senha do novo usuário (mínimo 8 caracteres).");
+    return;
+  }
+  var body = {
+    name: $("user-name").value.trim(),
+    email: $("user-email").value.trim(),
+    role: $("user-role").value
+  };
+  if (password) body.password = password;
+  if (state.editingUserId) body.active = $("user-active").checked;
+  setBusy("user-form-submit", true, "Salvando…");
+  try {
+    if (state.editingUserId) {
+      await api("/users/" + state.editingUserId, { method: "PUT", body: body });
+      appMessage("Usuário atualizado.", false);
+    } else {
+      await api("/users", { method: "POST", body: body });
+      appMessage("Usuário criado. Passe o e-mail e a senha para a pessoa entrar.", false);
+    }
+    openUserForm(null);
+    loadUsers();
+  } catch (e) {
+    showError("user-form-error", e.message);
+  } finally {
+    setBusy("user-form-submit", false);
+  }
+}
+
+// --- Minha conta ---
+
+function renderAccount() {
+  if (!state.user) return;
+  $("account-info").innerHTML =
+    '<div class="list-item"><div class="grow"><span class="muted small">Nome</span><br><strong>' +
+    escapeHtml(state.user.name) + "</strong></div></div>" +
+    '<div class="list-item"><div class="grow"><span class="muted small">E-mail</span><br><strong>' +
+    escapeHtml(state.user.email) + "</strong></div></div>" +
+    '<div class="list-item"><div class="grow"><span class="muted small">Tipo</span><br><strong>' +
+    (state.user.role === "admin" ? "Administrador" : "Usuário") + "</strong></div></div>" +
+    '<div class="list-item"><div class="grow"><span class="muted small">Instituto</span><br><strong>' +
+    escapeHtml(instituteName()) + "</strong></div></div>";
+  var customer = state.license && state.license.customerName;
+  $("license-info").innerHTML =
+    '<div class="list-item"><div class="grow"><span class="muted small">Sistema</span><br><strong>' +
+    "PrevTech - Controle de Protocolos e Ofícios</strong></div></div>" +
+    (customer
+      ? '<div class="list-item"><div class="grow"><span class="muted small">Cliente</span><br><strong>' +
+        escapeHtml(customer) + "</strong></div></div>"
+      : "") +
+    '<div class="list-item"><div class="grow"><span class="muted small">Licença</span><br><strong>' +
+    escapeHtml(licenseStatus(licenseExpiresAt(), todayISO()).label) + "</strong></div></div>";
+}
+
+// --- Ativação, login e recuperação de senha ---
+
+function formatCodeInput(input) {
+  var raw = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+  var parts = [];
+  for (var i = 0; i < raw.length; i += 4) parts.push(raw.slice(i, i + 4));
+  input.value = parts.join("-");
+}
+
+async function submitActivation(event) {
+  event.preventDefault();
+  hideError("activation-error");
+  hideError("license-alert");
+  var code = normalizeCode($("activation-code").value);
+  setBusy("activation-submit", true, "Conferindo…");
+  try {
+    var data = await api("/setup/validate", { method: "POST", body: { code: code } });
+    state.activationCode = code;
+    if (data.needsSetup) {
+      showAuthCard("auth-setup");
+      $("setup-institute").focus();
+    } else {
+      showAuthCard("auth-login");
+      var name = data.institute &&
+        (data.institute.displayName || data.institute.name);
+      $("login-subtitle").textContent = name
+        ? "Este código já ativou o instituto " + name + ". Entre com seu e-mail e senha."
+        : "Este código já foi ativado. Entre com seu e-mail e senha.";
+      $("login-email").focus();
+    }
+  } catch (e) {
+    if (isLicenseError(e.status, e.message)) {
+      showError("license-alert",
+        "⚠️ " + e.message +
+        " O acesso fica fechado até a renovação. Fale com quem vendeu o sistema para renovar o código PROT do instituto.");
+    }
+    showError("activation-error", e.message);
+  } finally {
+    setBusy("activation-submit", false);
+  }
+}
+
+async function submitSetup(event) {
+  event.preventDefault();
+  hideError("setup-error");
+  setBusy("setup-submit", true, "Criando…");
+  try {
+    var data = await api("/setup", {
+      method: "POST",
+      body: {
+        code: state.activationCode,
+        instituteName: $("setup-institute").value.trim(),
+        adminName: $("setup-admin-name").value.trim(),
+        adminEmail: $("setup-admin-email").value.trim(),
+        adminPassword: $("setup-admin-password").value
+      }
+    });
+    saveSession(data);
+    enterApp();
+    appMessage("Instituto criado! Cadastre a equipe em Usuários e comece pelos protocolos.", false);
+  } catch (e) {
+    showError("setup-error", e.message);
+  } finally {
+    setBusy("setup-submit", false);
+  }
+}
+
+async function submitLogin(event) {
+  event.preventDefault();
+  hideError("login-error");
+  hideError("license-alert");
+  setBusy("login-submit", true, "Entrando…");
+  try {
+    var data = await api("/login", {
+      method: "POST",
+      body: {
+        email: $("login-email").value.trim(),
+        password: $("login-password").value
+      }
+    });
+    saveSession(data);
+    enterApp();
+  } catch (e) {
+    if (isLicenseError(e.status, e.message)) {
+      showError("license-alert",
+        "⚠️ " + e.message +
+        " O acesso fica fechado até a renovação. Fale com quem vendeu o sistema para renovar o código PROT do instituto.");
+    }
+    showError("login-error", e.message);
+  } finally {
+    setBusy("login-submit", false);
+  }
+}
+
+async function submitForgot(event) {
+  event.preventDefault();
+  hideError("forgot-error");
+  hideError("forgot-ok");
+  setBusy("forgot-submit", true, "Enviando…");
+  try {
+    var data = await api("/forgot-password", {
+      method: "POST",
+      body: { email: $("forgot-email").value.trim() }
+    });
+    showError("forgot-ok", (data && data.message) ||
+      "Se o e-mail estiver cadastrado, você receberá as orientações para criar uma nova senha.");
+  } catch (e) {
+    showError("forgot-error", e.message);
+  } finally {
+    setBusy("forgot-submit", false);
+  }
+}
+
+async function restoreSession() {
+  var token = null;
+  try { token = localStorage.getItem(TOKEN_KEY); } catch (e) { /* ok */ }
+  if (!token) {
+    showAuthCard("auth-activation");
+    return;
+  }
+  state.token = token;
+  try {
+    var data = await api("/me");
+    state.user = data.user;
+    state.institute = data.institute;
+    state.license = data.license ||
+      (data.licenseExpiresAt ? { expiresAt: data.licenseExpiresAt } : null);
+    enterApp();
+  } catch (e) {
+    // api() já fez logout em 401/licença; aqui só garante a tela certa.
+    if (state.token) {
+      state.token = null;
+      try { localStorage.removeItem(TOKEN_KEY); } catch (err) { /* ok */ }
+      showAuthCard("auth-login");
+      showError("login-error", e.message);
+    }
+  }
+}
+
+// --- Ligações da tela ---
+
+document.querySelectorAll("nav.tabs button").forEach(function (button) {
+  button.addEventListener("click", function () { switchTab(button.dataset.tab); });
+});
+$("activation-code").addEventListener("input", function () { formatCodeInput($("activation-code")); });
+$("activation-form").addEventListener("submit", submitActivation);
+$("setup-form").addEventListener("submit", submitSetup);
+$("login-form").addEventListener("submit", submitLogin);
+$("forgot-form").addEventListener("submit", submitForgot);
+$("goto-login").addEventListener("click", function () {
+  showAuthCard("auth-login"); $("login-email").focus();
+});
+$("goto-activation").addEventListener("click", function () {
+  showAuthCard("auth-activation"); $("activation-code").focus();
+});
+$("goto-forgot").addEventListener("click", function () {
+  hideError("forgot-error"); hideError("forgot-ok");
+  $("forgot-email").value = $("login-email").value;
+  showAuthCard("auth-forgot"); $("forgot-email").focus();
+});
+$("forgot-back").addEventListener("click", function () { showAuthCard("auth-login"); });
+$("setup-back").addEventListener("click", function () { showAuthCard("auth-activation"); });
+$("dashboard-export").addEventListener("click", exportCsv);
+$("items-export").addEventListener("click", exportCsv);
+$("account-export").addEventListener("click", exportCsv);
+$("dashboard-goto-items").addEventListener("click", function () { switchTab("items"); });
+$("dashboard-new").addEventListener("click", function () { openItemForm(null); });
+$("filter-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  loadItems();
+});
+$("filter-clear").addEventListener("click", function () {
+  $("filter-busca").value = "";
+  $("filter-status").value = "";
+  $("filter-setor").value = "";
+  loadItems();
+});
+$("item-new").addEventListener("click", function () { openItemForm(null); });
+$("item-form").addEventListener("submit", submitItemForm);
+$("item-form-cancel").addEventListener("click", function () { hide("item-form-card"); });
+$("detail-back").addEventListener("click", function () { switchTab("items"); });
+$("detail-edit").addEventListener("click", function () {
+  if (state.detailItem) openItemForm(state.detailItem);
+});
+$("detail-status-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  if (!state.detailItem) return;
+  hideError("detail-status-error");
+  var item = state.detailItem;
+  // PUT recebe os campos + status: reenvia os atuais para não apagar nada.
+  var body = {
+    numero: item.numero,
+    tipo: item.tipo || null,
+    remetente: item.remetente,
+    assunto: item.assunto,
+    setor: item.setor || null,
+    responsavel: item.responsavel || null,
+    descricao: item.descricao || null,
+    dataRecebimento: item.dataRecebimento
+      ? String(item.dataRecebimento).slice(0, 10) : null,
+    prazo: item.prazo ? String(item.prazo).slice(0, 10) : null,
+    status: $("detail-status").value
+  };
+  setBusy("detail-status-submit", true, "Salvando…");
+  try {
+    await api("/items/" + item.id, { method: "PUT", body: body });
+    appMessage("Status atualizado para " + statusLabel(body.status) + ".", false);
+    openDetail(item.id);
+  } catch (e) {
+    showError("detail-status-error", e.message);
+  } finally {
+    setBusy("detail-status-submit", false);
+  }
+});
+$("detail-delete").addEventListener("click", async function () {
+  if (!state.detailItem) return;
+  if (!confirm("Excluir o protocolo " + state.detailItem.numero +
+      "? Ele sai das listas e do dashboard.")) return;
+  try {
+    await api("/items/" + state.detailItem.id, { method: "DELETE" });
+    appMessage("Protocolo excluído.", false);
+    switchTab("items");
+  } catch (e) { if (state.token) appMessage(e.message, true); }
+});
+$("attachment-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  hideError("attachment-error");
+  var file = $("attachment-file").files[0];
+  if (!file) {
+    showError("attachment-error", "Escolha um arquivo para anexar.");
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showError("attachment-error", "Anexo grande demais. O limite é 5 MB por arquivo.");
+    return;
+  }
+  setBusy("attachment-submit", true, "Enviando…");
+  try {
+    var base64 = await fileToBase64(file);
+    await api("/items/" + state.detailItem.id + "/attachments", {
+      method: "POST",
+      body: {
+        fileName: file.name,
+        contentType: file.type || "application/octet-stream",
+        dataBase64: base64
+      }
+    });
+    $("attachment-file").value = "";
+    appMessage("Anexo enviado.", false);
+    openDetail(state.detailItem.id);
+  } catch (e) {
+    showError("attachment-error", e.message);
+  } finally {
+    setBusy("attachment-submit", false);
+  }
+});
+$("user-form").addEventListener("submit", submitUserForm);
+$("user-form-cancel").addEventListener("click", function () { openUserForm(null); });
+$("password-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  hideError("password-error");
+  setBusy("password-submit", true, "Trocando…");
+  try {
+    var data = await api("/change-password", {
+      method: "POST",
+      body: {
+        currentPassword: $("password-current").value,
+        newPassword: $("password-new").value
+      }
+    });
+    if (data && data.token) {
+      state.token = data.token;
+      try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) { /* ok */ }
+    }
+    $("password-current").value = "";
+    $("password-new").value = "";
+    appMessage("Senha trocada. Outras sessões foram encerradas.", false);
+  } catch (e) {
+    showError("password-error", e.message);
+  } finally {
+    setBusy("password-submit", false);
+  }
+});
+$("logout").addEventListener("click", function () { logout("manual"); });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function () { /* PWA opcional */ });
+}
+
+restoreSession();
+</script>
+</body>
+</html>
