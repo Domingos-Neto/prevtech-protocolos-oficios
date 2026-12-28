@@ -4,7 +4,7 @@
    Nunca cacheia respostas da API nem anexos: qualquer requisição para
    outro domínio (servidor de licenças) ou não-GET passa direto. */
 
-const CACHE_NAME = "prevtech-protocolos-oficios-shell-v6";
+const CACHE_NAME = "prevtech-protocolos-oficios-shell-v7";
 const SHELL = [
   "./",
   "index.html",
