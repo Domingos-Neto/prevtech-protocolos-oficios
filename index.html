@@ -226,6 +226,35 @@
     .legend{font-size:.95rem}
     footer{max-width:100%;font-size:.95rem;padding:0 1rem 2rem}
   }
+
+  /* ---------- Correção final mobile (28/12/2026) ---------- */
+  .email-wrap{display:block;overflow-wrap:anywhere;word-break:break-word}
+  @media (max-width:720px),
+         (hover:none) and (pointer:coarse) and (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:3/5),
+         (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:3/5){
+    main{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
+    footer{padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
+    nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;
+      border-top:1px solid var(--border);margin:0;width:100%;max-width:100vw;
+      padding:.35rem .3rem calc(.35rem + env(safe-area-inset-bottom));
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem;
+      box-shadow:0 -4px 18px rgba(10,53,96,.10)}
+    nav.tabs button{min-width:0;width:100%;flex-direction:column;gap:.12rem;min-height:3.4rem;
+      font-size:.78rem;line-height:1.15;padding:.4rem .1rem;border:0;border-radius:.7rem;
+      background:transparent;color:var(--muted);overflow:hidden}
+    nav.tabs button span{display:block;max-width:100%;overflow-wrap:anywhere;text-align:center}
+    nav.tabs button.active{background:#eaf1f9;color:var(--navy)}
+    nav.tabs svg{width:1.35rem;height:1.35rem}
+    #tab-dashboard .btn-row{flex-direction:column;align-items:stretch}
+    #tab-dashboard .btn-row button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+    .table-wrap{overflow:visible}
+    td{display:grid;grid-template-columns:minmax(7.6rem,40%) minmax(0,1fr);gap:.8rem;
+      align-items:start;text-align:right}
+    td::before{flex:none;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+    td>span{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+    td.cell-action{display:flex}
+    .list-item .grow{overflow:visible}
+  }
 </style>
 </head>
 <body>
@@ -941,9 +970,9 @@ function enterApp() {
   show("view-app");
   $("main").classList.remove("narrow");
   var who = $("header-who");
-  who.innerHTML = '<strong class="ellipsis" title="' + escapeHtml(instituteName()) + '">' +
+  who.innerHTML = '<strong class="email-wrap">' +
     escapeHtml(instituteName()) + "</strong>" +
-    '<span class="ellipsis">' + escapeHtml(state.user.name) +
+    '<span class="email-wrap">' + escapeHtml(state.user.name) +
     (state.user.role === "admin" ? " (administrador)" : "") + "</span>";
   who.classList.remove("hidden");
   if (state.user.role === "admin") show("tab-btn-users"); else hide("tab-btn-users");
@@ -1329,10 +1358,9 @@ async function loadUsers() {
         '<span class="pill ' + (user.role === "admin" ? "pill-em_analise" : "pill-arquivado") + '">' +
         (user.role === "admin" ? "Administrador" : "Usuário") + "</span> " +
         (user.active === false ? '<span class="pill pill-recebido">Inativo</span>' : "") +
-        '<span class="muted small ellipsis" title="' + escapeHtml(user.email) + '">' +
-        escapeHtml(user.email) +
-        (user.createdAt ? " · desde " + formatDateBR(user.createdAt) : "") +
-        '</span></div><div class="actions">' +
+        '<span class="muted small email-wrap">' + escapeHtml(user.email) + '</span>' +
+        (user.createdAt ? '<span class="muted small email-wrap">desde ' + formatDateBR(user.createdAt) + '</span>' : "") +
+        '</div><div class="actions">' +
         '<button class="btn-ghost btn-small" type="button" data-edit-user="' +
         escapeHtml(user.id) + '">Editar</button></div></div>';
     }).join("") : '<p class="muted">Nenhum usuário cadastrado.</p>';
@@ -1413,7 +1441,7 @@ function renderAccount() {
     '<div class="list-item"><div class="grow"><span class="muted small">Nome</span><br><strong>' +
     escapeHtml(state.user.name) + "</strong></div></div>" +
     '<div class="list-item"><div class="grow"><span class="muted small">E-mail</span>' +
-    '<strong class="ellipsis" title="' + escapeHtml(state.user.email) + '">' +
+    '<strong class="email-wrap">' +
     escapeHtml(state.user.email) + "</strong></div></div>" +
     '<div class="list-item"><div class="grow"><span class="muted small">Tipo</span><br><strong>' +
     (state.user.role === "admin" ? "Administrador" : "Usuário") + "</strong></div></div>" +
