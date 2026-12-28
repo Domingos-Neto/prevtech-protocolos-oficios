@@ -22,13 +22,13 @@
        background:var(--bg);color:var(--text);line-height:1.45}
   header{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;
          padding:14px 16px;display:flex;align-items:center;gap:12px}
-  header img{width:46px;height:46px;border-radius:10px;background:#fff;padding:3px}
+  header img{width:46px;height:46px;border-radius:50%;background:#fff;padding:3px;flex:none}
   header .brand{font-size:1.35rem;font-weight:800;letter-spacing:.02em;line-height:1.1}
   header .brand span{color:var(--orange)}
   header .subtitle{font-size:.92rem;opacity:.88}
   header .spacer{flex:1}
   header .who{font-size:.88rem;text-align:right;opacity:.95}
-  main{max-width:980px;margin:0 auto;padding:18px 14px 48px}
+  main{max-width:980px;margin:0 auto;padding:18px 14px 96px}
   main.narrow{max-width:560px}
   .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
         padding:20px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(10,53,96,.06)}
@@ -53,8 +53,8 @@
   .btn-block{width:100%}
   .btn-navy{background:var(--navy);color:#fff}
   .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--border)}
-  .btn-danger{background:#fff;color:var(--err);border:1.5px solid #f0c4c0;padding:7px 12px;font-size:.92rem}
-  .btn-small{padding:7px 12px;font-size:.92rem}
+  .btn-danger{background:#fff;color:var(--err);border:1.5px solid #f0c4c0}
+  .btn-small{padding:9px 14px;font-size:.95rem;min-height:44px}
   button:disabled{opacity:.55;cursor:wait}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
   .row>*{flex:1;min-width:150px}
@@ -110,6 +110,63 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin:8px 0}
   .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+
+  /* ---------- Padrão novo PrevTech (28/12/2026) ---------- */
+  .break-anywhere{overflow-wrap:anywhere;word-break:break-word}
+  .ellipsis{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list-item .grow{overflow:hidden}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .actions button{flex:0 0 auto}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .btn-row button{min-width:150px}
+  nav.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  nav.tabs svg{width:20px;height:20px;flex:none}
+  .file-picker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .file-name{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--muted);font-size:.95rem}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+    background:var(--navy-dark);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;
+    box-shadow:0 8px 24px rgba(7,38,63,.35);opacity:0;pointer-events:none;transition:.25s;z-index:80;
+    max-width:min(92vw,520px);text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.error{background:var(--err)}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(7,38,63,.55);display:flex;align-items:center;
+    justify-content:center;padding:18px;z-index:90}
+  .modal{background:#fff;border-radius:16px;padding:22px;max-width:440px;width:100%;
+    box-shadow:0 18px 48px rgba(7,38,63,.35)}
+  .modal h2{margin-top:0}
+  .modal .btn-row{justify-content:flex-end}
+  .modal .btn-row button{min-width:130px}
+  .btn-danger-solid{background:var(--err);color:#fff}
+  @media (max-width:720px){
+    nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;
+      border-top:1px solid var(--border);margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+      display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;
+      box-shadow:0 -4px 18px rgba(10,53,96,.10)}
+    nav.tabs button{flex-direction:column;gap:2px;min-height:56px;font-size:.8rem;padding:6px 2px;
+      border:0;border-radius:12px;background:transparent;color:var(--muted)}
+    nav.tabs button.active{background:#eaf1f9;color:var(--navy)}
+    nav.tabs svg{width:22px;height:22px}
+    .table-wrap{overflow:visible;border:0;border-radius:0}
+    table{min-width:0}
+    thead{display:none}
+    tbody,tr,td{display:block;width:100%}
+    tbody tr{border:1px solid var(--border);border-radius:12px;margin:0 0 12px;padding:8px 12px;background:#fff}
+    tr.row-atrasado{background:var(--err-bg)} tr.row-vencendo{background:var(--warn-bg)}
+    tr.row-atrasado td,tr.row-vencendo td{background:transparent}
+    td{border-bottom:1px dashed var(--border);padding:8px 2px;display:flex;gap:12px;
+      justify-content:space-between;align-items:flex-start;text-align:right;overflow-wrap:anywhere}
+    td:last-child{border-bottom:0}
+    td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.82rem;
+      text-transform:uppercase;letter-spacing:.03em;text-align:left;flex:0 0 38%}
+    td.cell-action{justify-content:flex-end}
+    td.cell-action::before{display:none}
+    .btn-row button{flex:1;min-width:0}
+    .actions{justify-content:flex-end}
+    .list-item .actions{width:100%}
+    .list-item .actions button{flex:1}
+  }
+
 
   /* ---------- Celular: telas maiores e legíveis (19/12/2026) ----------
      1) Celular normal (largura até 720px): fonte base maior, cartões
@@ -269,10 +326,10 @@
   <!-- Sistema (equipe logada) -->
   <section id="view-app" class="hidden">
     <nav class="tabs">
-      <button type="button" data-tab="dashboard" class="active">Dashboard</button>
-      <button type="button" data-tab="items">Protocolos</button>
-      <button type="button" data-tab="users" id="tab-btn-users" class="hidden">Usuários</button>
-      <button type="button" data-tab="account">Minha conta</button>
+      <button type="button" data-tab="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Dashboard</span></button>
+      <button type="button" data-tab="items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span>Protocolos</span></button>
+      <button type="button" data-tab="users" id="tab-btn-users" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.3c1.6.7 2.7 2.3 3 4.7"/></svg><span>Usuários</span></button>
+      <button type="button" data-tab="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4.2-6 8-6s7.1 2 8 6"/></svg><span>Minha conta</span></button>
     </nav>
     <div class="alert alert-warn hidden" id="license-warn" role="alert"></div>
     <div class="alert alert-error hidden" id="app-error" role="alert"></div>
@@ -293,11 +350,11 @@
         </div>
         <div id="dashboard-chart"></div>
         <p class="muted small" id="dashboard-license"></p>
-        <p style="margin-top:16px">
+        <div class="btn-row">
           <button class="btn-primary" id="dashboard-new" type="button">Novo protocolo</button>
           <button class="btn-ghost" id="dashboard-export" type="button">Exportar CSV</button>
           <button class="btn-ghost" id="dashboard-goto-items" type="button">Ir para protocolos</button>
-        </p>
+        </div>
       </div>
       <div class="card">
         <h2>Próximos prazos</h2>
@@ -313,7 +370,7 @@
           <div class="row">
             <div style="flex:2">
               <label for="filter-busca">Buscar</label>
-              <input id="filter-busca" type="search" placeholder="Número, remetente, assunto ou responsável">
+              <input id="filter-busca" type="search" placeholder="Número, remetente, assunto…">
             </div>
             <div>
               <label for="filter-status">Status</label>
@@ -397,10 +454,10 @@
           <label for="item-descricao">Descrição / observações</label>
           <textarea id="item-descricao" maxlength="4000" placeholder="Detalhes do documento (opcional)"></textarea>
           <div class="alert alert-error hidden" id="item-form-error" role="alert"></div>
-          <p style="margin-top:16px">
+          <div class="btn-row">
             <button class="btn-primary" id="item-form-submit" type="submit">Cadastrar</button>
             <button class="btn-ghost" id="item-form-cancel" type="button">Cancelar</button>
-          </p>
+          </div>
         </form>
       </div>
 
@@ -434,7 +491,7 @@
         <div id="detail-body"><p class="muted">Carregando…</p></div>
         <form id="detail-status-form">
           <div class="row">
-            <div>
+            <div style="flex:2">
               <label for="detail-status">Mudar status</label>
               <select id="detail-status">
                 <option value="recebido">Recebido</option>
@@ -443,26 +500,30 @@
                 <option value="arquivado">Arquivado</option>
               </select>
             </div>
-            <button class="btn-navy shrink" id="detail-status-submit" type="submit">Salvar status</button>
+            <button class="btn-navy" id="detail-status-submit" type="submit" style="min-width:170px">Salvar status</button>
           </div>
           <div class="alert alert-error hidden" id="detail-status-error" role="alert"></div>
         </form>
-        <p style="margin-top:16px">
+        <div class="btn-row">
           <button class="btn-navy" id="detail-edit" type="button">Editar</button>
           <button class="btn-danger hidden" id="detail-delete" type="button">Excluir protocolo</button>
-        </p>
+        </div>
       </div>
       <div class="card">
         <h2>Anexos <span class="muted" id="attachments-count"></span></h2>
         <div id="attachments-list"></div>
         <form id="attachment-form">
           <label for="attachment-file">Anexar arquivo (PDF, imagem, Word, Excel, texto ou ZIP — até 5 MB)</label>
-          <input id="attachment-file" type="file"
+          <div class="file-picker">
+            <button class="btn-ghost" id="attachment-choose" type="button">Escolher arquivo</button>
+            <span class="file-name" id="attachment-name">Nenhum arquivo escolhido</span>
+          </div>
+          <input id="attachment-file" class="visually-hidden" type="file" tabindex="-1"
                  accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.xls,.xlsx,.odt,.ods,.txt,.csv,.zip">
           <div class="alert alert-error hidden" id="attachment-error" role="alert"></div>
-          <p style="margin-top:14px">
+          <div class="btn-row">
             <button class="btn-primary" id="attachment-submit" type="submit">Enviar anexo</button>
-          </p>
+          </div>
         </form>
       </div>
       <div class="card">
@@ -504,10 +565,10 @@
             <input type="checkbox" id="user-active" checked> Usuário ativo
           </label>
           <div class="alert alert-error hidden" id="user-form-error" role="alert"></div>
-          <p style="margin-top:16px">
+          <div class="btn-row">
             <button class="btn-primary" id="user-form-submit" type="submit">Criar usuário</button>
             <button class="btn-ghost hidden" id="user-form-cancel" type="button">Cancelar edição</button>
-          </p>
+          </div>
         </form>
       </div>
       <div class="card">
@@ -538,9 +599,9 @@
           <label for="password-new">Nova senha (mínimo 8 caracteres)</label>
           <input id="password-new" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
           <div class="alert alert-error hidden" id="password-error" role="alert"></div>
-          <p style="margin-top:16px">
+          <div class="btn-row">
             <button class="btn-primary" id="password-submit" type="submit">Trocar senha</button>
-          </p>
+          </div>
         </form>
       </div>
       <div class="card">
@@ -553,6 +614,9 @@
     </div>
   </section>
 </main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
 
 <footer>
   PrevTech - Controle de Protocolos e Ofícios<br>
@@ -587,9 +651,13 @@ function prazoLabel(item) {
   if (!item || item.diasParaPrazo === null || item.diasParaPrazo === undefined) return "";
   var dias = Number(item.diasParaPrazo);
   if (isNaN(dias)) return "";
-  if (dias < 0) return "atrasado há " + Math.abs(dias) + " dia(s)";
+  if (dias < 0) {
+    var atrasados = Math.abs(dias);
+    return "atrasado há " + atrasados + (atrasados === 1 ? " dia" : " dias");
+  }
   if (dias === 0) return "vence hoje";
-  return "faltam " + dias + " dia(s)";
+  if (dias === 1) return "falta 1 dia";
+  return "faltam " + dias + " dias";
 }
 function daysUntil(dateOnly, todayISO) {
   if (!dateOnly || !todayISO) return null;
@@ -611,6 +679,18 @@ function isLicenseError(status, message) {
 }
 function normalizeCode(text) {
   return String(text || "").trim().toUpperCase().replace(/\s/g, "");
+}
+function normalizeLabel(value) {
+  // Tipo/Setor: trim, espaços internos únicos e capitalização consistente
+  // (siglas curtas em maiúsculas são preservadas: RH, PMI, TCE...).
+  var text = String(value === null || value === undefined ? "" : value)
+    .trim().replace(/\s+/g, " ");
+  if (!text) return "";
+  return text.split(" ").map(function (word) {
+    if (/^[A-ZÀ-Ú0-9]{2,5}$/.test(word)) return word;
+    var lower = word.toLocaleLowerCase("pt-BR");
+    return lower.charAt(0).toLocaleUpperCase("pt-BR") + lower.slice(1);
+  }).join(" ");
 }
 function escapeHtml(value) {
   return String(value === null || value === undefined ? "" : value)
@@ -688,17 +768,52 @@ function setBusy(buttonId, busy, busyText) {
   }
 }
 
+var toastTimer = null;
+function toast(message, isError) {
+  var el = $("toast");
+  el.textContent = message;
+  el.classList.toggle("error", Boolean(isError));
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3600);
+}
+
+function confirmModal(title, message, confirmLabel) {
+  return new Promise(function (resolve) {
+    var root = $("modal-root");
+    root.innerHTML =
+      '<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true">' +
+      "<h2>" + escapeHtml(title) + "</h2><p>" + escapeHtml(message) + "</p>" +
+      '<div class="btn-row"><button class="btn-ghost" type="button" data-modal-cancel>Cancelar</button>' +
+      '<button class="btn-danger-solid" type="button" data-modal-ok>' +
+      escapeHtml(confirmLabel || "Excluir") + "</button></div></div></div>";
+    function close(result) {
+      root.innerHTML = "";
+      document.removeEventListener("keydown", onKey);
+      resolve(result);
+    }
+    function onKey(event) { if (event.key === "Escape") close(false); }
+    document.addEventListener("keydown", onKey);
+    root.querySelector("[data-modal-cancel]").addEventListener("click", function () { close(false); });
+    root.querySelector("[data-modal-ok]").addEventListener("click", function () { close(true); });
+    root.querySelector(".modal-backdrop").addEventListener("click", function (event) {
+      if (event.target === event.currentTarget) close(false);
+    });
+    root.querySelector("[data-modal-cancel]").focus();
+  });
+}
+
 function appMessage(message, isError) {
   if (isError) {
     hide("app-ok");
     showError("app-error", message);
   } else {
     hide("app-error");
-    var el = $("app-ok");
-    el.textContent = message;
-    el.classList.remove("hidden");
-    setTimeout(function () { el.classList.add("hidden"); }, 4000);
+    hide("app-ok");
+    toast(message, false);
+    return;
   }
+  toast(message, true);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -803,7 +918,7 @@ function logout(reason, licenseMessage) {
   hideError("login-error");
   if (reason === "license") {
     showError("license-alert",
-      "⚠️ " + (licenseMessage || "Sua licença expirou ou foi bloqueada.") +
+      "" + (licenseMessage || "Sua licença expirou ou foi bloqueada.") +
       " O acesso fica fechado até a renovação. Fale com quem vendeu o sistema para renovar o código PROT do instituto.");
   } else {
     hideError("license-alert");
@@ -814,7 +929,7 @@ function logout(reason, licenseMessage) {
 function renderLicenseWarn() {
   var status = licenseStatus(licenseExpiresAt(), todayISO());
   if (status.key === "vencendo" || status.key === "expirada") {
-    showError("license-warn", "⚠️ " + status.label);
+    showError("license-warn", "" + status.label);
   } else {
     hideError("license-warn");
   }
@@ -826,8 +941,10 @@ function enterApp() {
   show("view-app");
   $("main").classList.remove("narrow");
   var who = $("header-who");
-  who.innerHTML = "<strong>" + escapeHtml(instituteName()) + "</strong><br>" +
-    escapeHtml(state.user.name) + (state.user.role === "admin" ? " (administrador)" : "");
+  who.innerHTML = '<strong class="ellipsis" title="' + escapeHtml(instituteName()) + '">' +
+    escapeHtml(instituteName()) + "</strong>" +
+    '<span class="ellipsis">' + escapeHtml(state.user.name) +
+    (state.user.role === "admin" ? " (administrador)" : "") + "</span>";
   who.classList.remove("hidden");
   if (state.user.role === "admin") show("tab-btn-users"); else hide("tab-btn-users");
   renderLicenseWarn();
@@ -862,6 +979,13 @@ function itemStatusPill(item) {
 // --- Dashboard ---
 
 async function loadDashboard() {
+  ["stat-total", "stat-recebidos", "stat-analise", "stat-atrasados",
+   "stat-vencendo", "stat-respondidos"].forEach(function (id) {
+    $(id).textContent = "–";
+  });
+  $("dashboard-chart").innerHTML = "";
+  $("dashboard-deadlines").innerHTML =
+    '<p class="muted"><span class="spinner"></span>Carregando…</p>';
   try {
     var data = await api("/dashboard");
     var byStatus = data.byStatus || {};
@@ -938,6 +1062,9 @@ function currentFiltersQuery() {
 }
 
 async function loadItems() {
+  $("items-tbody").innerHTML =
+    '<tr><td colspan="9" class="muted"><span class="spinner"></span>Carregando…</td></tr>';
+  $("items-empty").classList.add("hidden");
   try {
     var data = await api("/items" + currentFiltersQuery());
     state.items = data.items || [];
@@ -952,6 +1079,14 @@ async function loadItems() {
     $("setores-list").innerHTML = setores.map(function (name) {
       return '<option value="' + escapeHtml(name) + '">';
     }).join("");
+    var tipos = data.tipos || [];
+    if (tipos.length) {
+      var known = ["Ofício", "Protocolo", "Requerimento", "Memorando", "Outro"];
+      tipos.forEach(function (name) { if (known.indexOf(name) === -1) known.push(name); });
+      $("tipos-list").innerHTML = known.map(function (name) {
+        return '<option value="' + escapeHtml(name) + '">';
+      }).join("");
+    }
 
     $("items-count").textContent = "(" + data.total + ")";
     $("items-empty").classList.toggle("hidden", data.total > 0);
@@ -965,16 +1100,16 @@ async function loadItems() {
           : escapeHtml(when));
       }
       return '<tr class="' + rowClass + '">' +
-        "<td><strong>" + escapeHtml(item.numero) + "</strong></td>" +
-        "<td>" + escapeHtml(item.tipo || "-") + "</td>" +
-        "<td><strong>" + escapeHtml(item.remetente) + "</strong><br>" +
-          '<span class="muted small">' + escapeHtml(item.assunto) + "</span></td>" +
-        "<td>" + escapeHtml(item.setor || "-") + "</td>" +
-        "<td>" + escapeHtml(item.responsavel || "-") + "</td>" +
-        "<td>" + itemStatusPill(item) + "</td>" +
-        "<td>" + formatDateBR(item.dataRecebimento) + "</td>" +
-        "<td>" + prazo + "</td>" +
-        '<td><button class="btn-ghost btn-small" type="button" data-open-item="' +
+        '<td data-label="Número"><span><strong>' + escapeHtml(item.numero) + "</strong></span></td>" +
+        '<td data-label="Tipo"><span>' + escapeHtml(item.tipo || "—") + "</span></td>" +
+        '<td data-label="Remetente / Assunto"><span><strong>' + escapeHtml(item.remetente) + "</strong><br>" +
+          '<span class="muted small">' + escapeHtml(item.assunto) + "</span></span></td>" +
+        '<td data-label="Setor"><span>' + escapeHtml(item.setor || "—") + "</span></td>" +
+        '<td data-label="Responsável"><span>' + escapeHtml(item.responsavel || "—") + "</span></td>" +
+        '<td data-label="Status"><span>' + itemStatusPill(item) + "</span></td>" +
+        '<td data-label="Recebido em"><span>' + formatDateBR(item.dataRecebimento) + "</span></td>" +
+        '<td data-label="Prazo"><span>' + prazo + "</span></td>" +
+        '<td class="cell-action"><button class="btn-ghost btn-small" type="button" data-open-item="' +
           escapeHtml(item.id) + '">Ver</button></td>' +
         "</tr>";
     }).join("");
@@ -1000,10 +1135,10 @@ async function exportCsv() {
 function itemFormBody(includeStatus) {
   var body = {
     numero: $("item-numero").value.trim(),
-    tipo: $("item-tipo").value.trim() || null,
+    tipo: normalizeLabel($("item-tipo").value) || null,
     remetente: $("item-remetente").value.trim(),
     assunto: $("item-assunto").value.trim(),
-    setor: $("item-setor").value.trim() || null,
+    setor: normalizeLabel($("item-setor").value) || null,
     responsavel: $("item-responsavel").value.trim() || null,
     descricao: $("item-descricao").value.trim() || null,
     dataRecebimento: $("item-data-recebimento").value || null,
@@ -1071,8 +1206,12 @@ async function openDetail(id) {
     $("tab-" + name).classList.add("hidden");
   });
   show("tab-detail");
+  state.detailItem = null;
   $("detail-title").textContent = "Detalhes do protocolo";
   $("detail-body").innerHTML = '<p class="muted"><span class="spinner"></span>Carregando…</p>';
+  $("attachments-count").textContent = "";
+  $("attachments-list").innerHTML = '<p class="muted">Carregando…</p>';
+  $("history-list").innerHTML = '<p class="muted">Carregando…</p>';
   hideError("detail-status-error");
   try {
     var data = await api("/items/" + id);
@@ -1085,16 +1224,16 @@ async function openDetail(id) {
     var when = prazoLabel(item);
     var rows = [
       ["Número", item.numero],
-      ["Tipo", item.tipo || "-"],
+      ["Tipo", item.tipo || "Não informado"],
       ["Remetente", item.remetente],
       ["Assunto", item.assunto],
-      ["Setor", item.setor || "-"],
-      ["Responsável", item.responsavel || "-"],
+      ["Setor", item.setor || "Não informado"],
+      ["Responsável", item.responsavel || "Não informado"],
       ["Status", item.statusLabel || statusLabel(item.status)],
-      ["Data de recebimento", formatDateBR(item.dataRecebimento)],
-      ["Prazo", formatDateBR(item.prazo) + (when ? " (" + when + ")" : "")],
-      ["Descrição", item.descricao || "-"],
-      ["Cadastrado por", (item.createdByName || "-") + " em " + formatDateTimeBR(item.createdAt)],
+      ["Data de recebimento", item.dataRecebimento ? formatDateBR(item.dataRecebimento) : "Não informada"],
+      ["Prazo", item.prazo ? formatDateBR(item.prazo) + (when ? " (" + when + ")" : "") : "Sem prazo"],
+      ["Descrição", item.descricao || "Sem descrição"],
+      ["Cadastrado por", (item.createdByName || "Não informado") + " em " + formatDateTimeBR(item.createdAt)],
       ["Última atualização", formatDateTimeBR(item.updatedAt)]
     ];
     $("detail-body").innerHTML =
@@ -1110,17 +1249,17 @@ async function openDetail(id) {
     $("attachments-list").innerHTML = attachments.length
       ? attachments.map(function (attachment) {
           var kb = Math.max(1, Math.round((attachment.sizeBytes || 0) / 1024));
-          return '<div class="list-item"><div class="grow"><strong>' +
+          return '<div class="list-item"><div class="grow"><strong class="break-anywhere">' +
             escapeHtml(attachment.fileName) +
             '</strong><br><span class="muted small">' + kb + " KB · enviado por " +
-            escapeHtml(attachment.createdByName || "-") + " em " +
+            escapeHtml(attachment.uploadedByName || attachment.createdByName || "Não informado") + " em " +
             formatDateTimeBR(attachment.createdAt) +
-            '</span></div>' +
+            '</span></div><div class="actions">' +
             '<button class="btn-ghost btn-small" type="button" data-download="' +
             escapeHtml(attachment.id) + '" data-name="' + escapeHtml(attachment.fileName) +
             '">Baixar</button>' +
-            '<button class="btn-danger" type="button" data-delete-attachment="' +
-            escapeHtml(attachment.id) + '">Excluir</button></div>';
+            '<button class="btn-danger btn-small" type="button" data-delete-attachment="' +
+            escapeHtml(attachment.id) + '">Excluir</button></div></div>';
         }).join("")
       : '<p class="muted">Nenhum anexo.</p>';
     $("attachments-list").querySelectorAll("[data-download]").forEach(function (button) {
@@ -1130,7 +1269,9 @@ async function openDetail(id) {
     });
     $("attachments-list").querySelectorAll("[data-delete-attachment]").forEach(function (button) {
       button.addEventListener("click", async function () {
-        if (!confirm("Excluir este anexo?")) return;
+        var confirmed = await confirmModal("Excluir anexo",
+          "Excluir este anexo do protocolo? Essa ação não pode ser desfeita.", "Excluir anexo");
+        if (!confirmed) return;
         try {
           await api("/items/" + item.id + "/attachments/" + button.dataset.deleteAttachment,
             { method: "DELETE" });
@@ -1144,7 +1285,7 @@ async function openDetail(id) {
     $("history-list").innerHTML = history.length
       ? history.map(function (entry) {
           return '<div class="history-item"><strong>' + escapeHtml(entry.action) + "</strong><br>" +
-            '<span class="muted small">Por ' + escapeHtml(entry.userName || "-") + " em " +
+            '<span class="muted small">Por ' + escapeHtml(entry.userName || "Não informado") + " em " +
             formatDateTimeBR(entry.createdAt) + "</span></div>";
         }).join("")
       : '<p class="muted">Sem histórico.</p>';
@@ -1188,11 +1329,12 @@ async function loadUsers() {
         '<span class="pill ' + (user.role === "admin" ? "pill-em_analise" : "pill-arquivado") + '">' +
         (user.role === "admin" ? "Administrador" : "Usuário") + "</span> " +
         (user.active === false ? '<span class="pill pill-recebido">Inativo</span>' : "") +
-        '<br><span class="muted small">' + escapeHtml(user.email) +
+        '<span class="muted small ellipsis" title="' + escapeHtml(user.email) + '">' +
+        escapeHtml(user.email) +
         (user.createdAt ? " · desde " + formatDateBR(user.createdAt) : "") +
-        '</span></div>' +
+        '</span></div><div class="actions">' +
         '<button class="btn-ghost btn-small" type="button" data-edit-user="' +
-        escapeHtml(user.id) + '">Editar</button></div>';
+        escapeHtml(user.id) + '">Editar</button></div></div>';
     }).join("") : '<p class="muted">Nenhum usuário cadastrado.</p>';
     $("users-list").querySelectorAll("[data-edit-user]").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -1270,7 +1412,8 @@ function renderAccount() {
   $("account-info").innerHTML =
     '<div class="list-item"><div class="grow"><span class="muted small">Nome</span><br><strong>' +
     escapeHtml(state.user.name) + "</strong></div></div>" +
-    '<div class="list-item"><div class="grow"><span class="muted small">E-mail</span><br><strong>' +
+    '<div class="list-item"><div class="grow"><span class="muted small">E-mail</span>' +
+    '<strong class="ellipsis" title="' + escapeHtml(state.user.email) + '">' +
     escapeHtml(state.user.email) + "</strong></div></div>" +
     '<div class="list-item"><div class="grow"><span class="muted small">Tipo</span><br><strong>' +
     (state.user.role === "admin" ? "Administrador" : "Usuário") + "</strong></div></div>" +
@@ -1321,7 +1464,7 @@ async function submitActivation(event) {
   } catch (e) {
     if (isLicenseError(e.status, e.message)) {
       showError("license-alert",
-        "⚠️ " + e.message +
+        "" + e.message +
         " O acesso fica fechado até a renovação. Fale com quem vendeu o sistema para renovar o código PROT do instituto.");
     }
     showError("activation-error", e.message);
@@ -1373,7 +1516,7 @@ async function submitLogin(event) {
   } catch (e) {
     if (isLicenseError(e.status, e.message)) {
       showError("license-alert",
-        "⚠️ " + e.message +
+        "" + e.message +
         " O acesso fica fechado até a renovação. Fale com quem vendeu o sistema para renovar o código PROT do instituto.");
     }
     showError("login-error", e.message);
@@ -1480,10 +1623,10 @@ $("detail-status-form").addEventListener("submit", async function (event) {
   // PUT recebe os campos + status: reenvia os atuais para não apagar nada.
   var body = {
     numero: item.numero,
-    tipo: item.tipo || null,
+    tipo: normalizeLabel(item.tipo) || null,
     remetente: item.remetente,
     assunto: item.assunto,
-    setor: item.setor || null,
+    setor: normalizeLabel(item.setor) || null,
     responsavel: item.responsavel || null,
     descricao: item.descricao || null,
     dataRecebimento: item.dataRecebimento
@@ -1504,13 +1647,23 @@ $("detail-status-form").addEventListener("submit", async function (event) {
 });
 $("detail-delete").addEventListener("click", async function () {
   if (!state.detailItem) return;
-  if (!confirm("Excluir o protocolo " + state.detailItem.numero +
-      "? Ele sai das listas e do dashboard.")) return;
+  var confirmed = await confirmModal("Excluir protocolo",
+    "Excluir o protocolo " + state.detailItem.numero +
+    "? Ele sai das listas e do dashboard.", "Excluir protocolo");
+  if (!confirmed) return;
   try {
     await api("/items/" + state.detailItem.id, { method: "DELETE" });
     appMessage("Protocolo excluído.", false);
     switchTab("items");
   } catch (e) { if (state.token) appMessage(e.message, true); }
+});
+$("attachment-choose").addEventListener("click", function () {
+  $("attachment-file").click();
+});
+$("attachment-file").addEventListener("change", function () {
+  var file = $("attachment-file").files[0];
+  $("attachment-name").textContent = file ? file.name : "Nenhum arquivo escolhido";
+  $("attachment-name").title = file ? file.name : "";
 });
 $("attachment-form").addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -1536,6 +1689,7 @@ $("attachment-form").addEventListener("submit", async function (event) {
       }
     });
     $("attachment-file").value = "";
+    $("attachment-name").textContent = "Nenhum arquivo escolhido";
     appMessage("Anexo enviado.", false);
     openDetail(state.detailItem.id);
   } catch (e) {
